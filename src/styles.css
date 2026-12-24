@@ -1,0 +1,6 @@
+body { margin: 0; font-family: sans-serif; background: #eee; }
+.page { display: flex; justify-content: center; padding-top: 80px; }
+.card { background: white; width: 400px; padding: 24px; border-radius: 8px; }
+input { display: block; width: 100%; margin-bottom: 12px; padding: 8px; outline: none; border: 1px solid #ccc; }
+input[type="checkbox"] { display: inline; width: auto; }
+.btn { background: #6c9bf5; color: #fff; text-align: center; padding: 10px; cursor: pointer; }
