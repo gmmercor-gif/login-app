@@ -43,3 +43,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+       steps:
+      - name: Site must serve its script
+        run: |
+          URL="${{ needs.deploy.outputs.page_url }}"
+          ORIGIN=$(echo "$URL" | sed -E 's#(https://[^/]+).*#\1#')
+          SCRIPT=$(curl -fsS "$URL" | grep -o 'src="[^"]*\.js"' | head -1 | sed 's/src="//;s/"//')
+          echo "script: $SCRIPT"
+          curl -fsS -o /dev/null "$ORIGIN$SCRIPT"
