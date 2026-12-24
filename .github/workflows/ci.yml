@@ -46,7 +46,7 @@ jobs:
   smoke:
     needs: deploy
     runs-on: ubuntu-latest
-       steps:
+    steps:
       - name: Site must serve its script
         run: |
           URL="${{ needs.deploy.outputs.page_url }}"
